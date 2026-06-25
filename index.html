@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crée gratuitement un mini-jeu jouable à partir d'une simple description. L'IA génère le code, les règles et les mécaniques dans ton navigateur.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="GameForge AI — Créateur de jeux en ligne">
+  <meta property="og:description" content="Décris un jeu, joue immédiatement et télécharge-le en HTML.">
+  <meta property="og:type" content="website">
+  <title>GameForge AI — Créateur de jeux en ligne</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <a class="brand" href="/">GAMEFORGE <span>AI</span></a>
+      <div>
+        <a href="#create">Créer</a>
+        <a href="#examples">Exemples</a>
+        <a href="/confidentialite">Confidentialité</a>
+      </div>
+    </nav>
+
+    <div class="heroContent">
+      <p class="eyebrow">CRÉATEUR DE JEUX PAR INTELLIGENCE ARTIFICIELLE</p>
+      <h1>Décris ton idée.<br><span>Joue quelques instants plus tard.</span></h1>
+      <p class="lead">L’IA programme un véritable mini-jeu adapté à ta demande : règles, mouvements, collisions, ennemis, objectifs, victoire et défaite.</p>
+      <a class="cta" href="#create">Créer mon jeu</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="create" class="creator section">
+      <div class="sectionHead">
+        <p class="eyebrow">TON STUDIO DE CRÉATION</p>
+        <h2>Quel jeu veux-tu inventer ?</h2>
+        <p>Sois précis sur le personnage, l’univers, les commandes, l’objectif et les obstacles.</p>
+      </div>
+
+      <div class="studio">
+        <div class="formPanel">
+          <label for="prompt">Description du jeu</label>
+          <textarea id="prompt" maxlength="1800" placeholder="Exemple : Un chevalier explore une forêt sombre. Il court, saute, récupère 15 cristaux, combat des fantômes avec une épée et affronte un boss devant un portail magique."></textarea>
+          <div class="count"><span id="count">0</span>/1800</div>
+
+          <div class="choices">
+            <label>Difficulté
+              <select id="difficulty">
+                <option>facile</option>
+                <option selected>normale</option>
+                <option>difficile</option>
+              </select>
+            </label>
+            <label>Style visuel
+              <select id="style">
+                <option selected>moderne et coloré</option>
+                <option>pixel art rétro</option>
+                <option>science-fiction sombre</option>
+                <option>dessin animé</option>
+                <option>minimaliste élégant</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="generate" class="generate">Créer le jeu avec l’IA</button>
+          <p class="small">La génération utilise le crédit API du propriétaire du site. Les visiteurs n’installent rien.</p>
+        </div>
+
+        <div class="resultPanel">
+          <div id="empty" class="empty">
+            <div class="spark">✦</div>
+            <h3>Ton jeu apparaîtra ici</h3>
+            <p>L’IA écrira un nouveau fichier HTML jouable à partir de ta description.</p>
+          </div>
+
+          <div id="loading" class="loading hidden">
+            <div class="loader"></div>
+            <h3>Création du jeu...</h3>
+            <p id="loadingText">Conception des mécaniques et de la boucle de jeu.</p>
+          </div>
+
+          <div id="result" class="hidden">
+            <div class="resultBar">
+              <strong id="gameTitle">Jeu généré</strong>
+              <div>
+                <button id="fullscreen" class="secondary">Plein écran</button>
+                <button id="download" class="secondary">Télécharger</button>
+              </div>
+            </div>
+            <iframe id="preview" sandbox="allow-scripts" title="Aperçu du jeu généré"></iframe>
+          </div>
+
+          <div id="error" class="error hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples" class="examples section">
+      <div class="sectionHead">
+        <p class="eyebrow">IDÉES À ESSAYER</p>
+        <h2>Une phrase peut devenir un jeu</h2>
+      </div>
+      <div class="cards">
+        <button class="example" data-prompt="Un explorateur traverse un temple ancien, évite des pièges, ramasse des reliques et doit trouver la sortie avant la fin du chronomètre.">
+          <span>🏛️</span><strong>Temple perdu</strong><small>Exploration, pièges et chronomètre</small>
+        </button>
+        <button class="example" data-prompt="Un vaisseau protège une planète contre plusieurs vagues de météorites et de drones. Il peut tirer, se déplacer et obtenir une amélioration après chaque vague.">
+          <span>🚀</span><strong>Défense spatiale</strong><small>Tir, vagues et améliorations</small>
+        </button>
+        <button class="example" data-prompt="Un renard court dans une forêt enneigée, saute au-dessus des rochers, récupère des cristaux et doit atteindre une cabane sans perdre ses trois vies.">
+          <span>🦊</span><strong>Course dans la neige</strong><small>Plateforme, collecte et vies</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="how section">
+      <div class="sectionHead">
+        <p class="eyebrow">COMMENT ÇA MARCHE ?</p>
+        <h2>De l’idée au jeu en trois étapes</h2>
+      </div>
+      <div class="steps">
+        <article><b>01</b><h3>Tu décris</h3><p>Indique l’univers, les actions, les dangers et l’objectif.</p></article>
+        <article><b>02</b><h3>L’IA programme</h3><p>Elle écrit un nouveau jeu HTML, CSS et JavaScript autonome.</p></article>
+        <article><b>03</b><h3>Tu joues</h3><p>Teste-le dans la page puis télécharge le fichier final.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="/">GAMEFORGE <span>AI</span></a>
+    <p>Créateur expérimental de mini-jeux. Les résultats générés peuvent nécessiter une nouvelle tentative.</p>
+    <div><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a></div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
